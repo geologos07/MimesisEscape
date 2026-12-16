@@ -57,7 +57,7 @@ Players without the mod can join the session, but they will not get QTE. If only
 
 ## Checks
 
-Pre-release 0.2.5. Escapes from all three monsters and multiplayer sessions remain unverified on this build.
+Version 0.2.5 is now available. Escapes from all three monsters and multiplayer sessions remain unverified on this build.
 
 The mod does not restore lost health, remove accumulated infection, or extend the grab duration.
 
