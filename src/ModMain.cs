@@ -12,7 +12,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using GameInputManager = Mimic.InputSystem.InputManager;
 
-[assembly: MelonInfo(typeof(MimesisEscape.EscapeMod), "Mimesis Escape QTE", "0.2.4", "Local mod")]
+[assembly: MelonInfo(typeof(MimesisEscape.EscapeMod), "Mimesis Escape QTE", "0.2.5", "Local mod")]
 [assembly: MelonGame("ReLUGames", "MIMESIS")]
 
 namespace MimesisEscape;
@@ -41,12 +41,14 @@ public sealed class EscapeMod : MelonMod
     {
         try
         {
-            VerifyFile("Managed/Assembly-CSharp.dll", "5a1c9b77719b9282d4b91a070f5db2a127adbe74a95346eb8f1a45872a795759");
+            VerifyFile("Managed/Assembly-CSharp.dll", "3f79e59c0a1abc7820707c55ae00d1a2dfa8ff4adc28b2f9afd41bc1c0247ed1");
             VerifyFile("StreamingAssets/masterdata/GrabData.json", "f4ec14e623f6ee6ade39a36430049b6e9ad898ec836c0fbfd78887c1955b29cf");
             VerifyFile("StreamingAssets/masterdata/AbnormalData.json", "5ab6f6c0c3927e014a44949ee2d707534aaf0b18460b63004f68d8a7659f755b");
             VerifyFile("StreamingAssets/masterdata/MonsterSkillSequenceData.json", "477d83cc9336dad97deacdc29c8b3bb4c657f3a2fe1e7762dcf3ce44533ae206");
             VerifyFile("StreamingAssets/masterdata/MonsterData.json", "733a7cbc74ac13a3fe90cd179318e454b461098b701d3becb0b7be919b45e788");
             VerifyFile("StreamingAssets/masterdata/MonsterSkillData.json", "8fca4c756d0e41ec0d4009c7d25e16bea6303a996ce89804a5e9e95bfb218a28");
+            if (typeof(AttachController).Module.ModuleVersionId != new Guid("5de5c71a-672f-4813-a421-2d2e1ad2abd0"))
+                throw new NotSupportedException("Unaudited loaded game assembly.");
             ReadConfig();
             capture = new CaptureAdapter(Log);
             network = new EscapeNetwork(Log, BeginClientCapture, EndCapture, () => seconds);
@@ -66,7 +68,7 @@ public sealed class EscapeMod : MelonMod
                 postfix: new HarmonyMethod(typeof(EscapeMod), nameof(AfterDequeue)));
             ready = true;
             Application.focusChanged += OnFocusChanged;
-            Log($"Loaded for Steam build 26558062 / game {Application.version} / Unity {Application.unityVersion}; " +
+            Log($"Loaded for Steam build 27370401 / game {Application.version} / Unity {Application.unityVersion}; " +
                 $"Mimesis, Mama Monkey and Quokka Glider grabs; host + opt-in clients (same mod required on host); {required} separate {key} presses / {seconds.ToString(CultureInfo.InvariantCulture)} s. Hashes verified.");
         }
         catch (Exception ex) { Disable(ex); }
@@ -151,7 +153,7 @@ public sealed class EscapeMod : MelonMod
                     bool beta = SteamApps.GetCurrentBetaName(out string branch, 128);
                     Log($"Steam identity: build={build}; branch={(beta ? branch : "public (no beta)")}.");
                     reportedSteam = true;
-                    if (build != 26558062) throw new NotSupportedException("Steam build changed; mod disabled pending audit.");
+                    if (build != 27370401) throw new NotSupportedException("Steam build changed; mod disabled pending audit.");
                 }
                 catch (InvalidOperationException) { /* Steam may not have initialized yet. */ }
             }

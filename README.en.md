@@ -6,7 +6,7 @@ Break free from grabs by Mimesis, Mama Monkey, and Quokka Glider by pressing a k
 
 An unofficial mod for **MIMESIS on Windows**. When the monster grabs you, a prompt shows your progress and the time remaining. Complete the QTE in time to escape.
 
-> **Version 0.2.4 for MIMESIS 0.4.2, Steam build 26558062.** On any other game build, the mod disables itself until a compatible update is released.
+> **Version 0.2.5 for MIMESIS 0.4.3, Steam build 27370401.** On any other game build, the mod disables itself until a compatible update is released.
 
 ## Download
 
@@ -57,7 +57,7 @@ Players without the mod can join the session, but they will not get QTE. If only
 
 ## Checks
 
-Version 0.2.4 was launched on MIMESIS 0.4.2, build 26558062. A player confirmed successful escapes from Mama Monkey and Quokka Glider; escape from Mimesis had previously been confirmed. The mod passed 79 automated checks.
+Pre-release 0.2.5. Escapes from all three monsters and multiplayer sessions remain unverified on this build.
 
 The mod does not restore lost health, remove accumulated infection, or extend the grab duration.
 
